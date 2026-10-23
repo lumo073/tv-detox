@@ -320,7 +320,7 @@ It's one screen of plain Java, no libraries, no Gradle. The background is drawn 
 - **Watch time and a daily goal.** The phone remote shows the last 7 days as a chart, with each day's apps underneath. Pick a daily goal (2, 3 or 4 hours, or off; 3 by default): past it, the home screen's greeting suggests a break. Nothing is locked. History starts the day you install this.
 - **See the TV on your laptop.** `remote/tv-screen.cmd` opens the TV's screen in a window with [scrcpy](https://github.com/Genymobile/scrcpy) (unzip it into `%LOCALAPPDATA%\Programs\scrcpy-win64-v5.0.1`). The TV sees a real mouse and keyboard: click to control, Alt+B = Back, Alt+H = Home, Alt frees the mouse. Video in YouTube or Netflix shows black there (the TV plays video on its own hardware layer, and Netflix blocks capture); menus show fine.
 - **Desktop shortcuts (Windows).** `remote/start-remote.cmd`, `remote/tv-screen.cmd` and `remote/tv-check.cmd` are made to be pinned to the desktop; `python remote/make_icons.py` draws icons for them.
-- **Daily check.** `sh maintain.sh <TV_IP>` runs `check.sh --fix` on your change list and clears caches. Run it from Task Scheduler or cron; it does nothing while the TV is off.
+- **Daily check.** `sh maintain.sh <TV_IP>` runs `check.sh --fix` on your change list and clears caches. Run it from Task Scheduler or cron; it does nothing while the TV is off. In Task Scheduler, start it through `conhost.exe --headless` so no empty terminal window pops up: program `C:\Windows\System32\conhost.exe`, arguments `--headless "C:\Program Files\Git\bin\bash.exe" -c "sh /c/path/to/maintain.sh <TV_IP>"`.
 
 `check.sh` lists can also hold `appops <package> <op> <mode>` lines, like `appops com.netflix.ninja RUN_ANY_IN_BACKGROUND ignore`.
 
